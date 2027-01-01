@@ -1,0 +1,23 @@
+# Live data — never commit (students, password, SMTP settings)
+website/data/
+data/
+*.json.bak
+
+# Signing keys & secrets
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.env
+
+# Android build output
+android-app/build/
+android-app/app/build/
+.gradle/
+*.apk
+*.aab
+
+# Misc
+.DS_Store
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

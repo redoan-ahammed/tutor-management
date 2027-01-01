@@ -1,0 +1,26 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.redoan.tutormanagement"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.redoan.tutormanagement"
+        minSdk 24
+        targetSdk 35
+        versionCode 31
+        versionName "3.1"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signing: use the same keystore as CLros Phone / Mess Manager.
+            // Configure via environment variables KEYSTORE_PATH / STORE_PASSWORD / KEY_PASSWORD.
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
