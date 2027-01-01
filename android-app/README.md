@@ -1,66 +1,68 @@
-# টিউটর ম্যানেজমেন্ট — Android App v3.1 (Fully Native, Final Polish)
+# Tutor Management — Android App v3.1 (Fully Native, Final Polish)
 
-ওয়েবসাইটের (https://retest.unaux.com/b/) সম্পূর্ণ **native** Android অ্যাপ।
-কোনো WebView নেই। ওয়েবসাইটের একই ডিজাইন/রঙ/আইকন, এখন ওয়েবসাইটের
-একই **Hind Siliguri** ফন্টসহ। অ্যাপ ও ওয়েবসাইট একই
-`api/load.php` + `api/save.php` দিয়ে দুই দিকেই সিঙ্ক হয়।
+A fully **native** Android app for the website (https://retest.unaux.com/b/).
+No WebView. Same design, colors and icon as the website, now with the same
+**Hind Siliguri** font as the website. The app and website sync both ways
+through the same `api/load.php` + `api/save.php`.
 
-## ইনস্টল
-- ফাইল: `tutor-management-v3.1.apk` (version 3.1, code 31)
-- v3.0/v2.1-এর উপরেই **Update** ইনস্টল হবে (একই package
-  `com.redoan.tutormanagement`, একই signing key) — পুরনো অ্যাপ মুছবেন না।
-- নোটিফিকেশন permission চাইলে **Allow** দিন।
+## Install
+- File: `tutor-management-v3.1.apk` (version 3.1, code 31)
+- **Update**-installs over v3.0/v2.1 (same package
+  `com.redoan.tutormanagement`, same signing key) — do not uninstall the old app.
+- Tap **Allow** if asked for notification permission.
 
-## নোটিফিকেশন — ওয়েবসাইটে কেন কাজ করত না, অ্যাপে কেন করবে
-ওয়েবসাইটের bug: stored settings-এ `notif*` key না থাকলে defaults merge
-হতো না, তাই Settings-এ ON দেখালেও scheduler চলত না। এর fix তৈরি আছে
-`~/workspace/tutor-management/website-updates/index.html`-এ (শুধু JS logic,
-ডিজাইন অপরিবর্তিত) — hosting-এর `/htdocs/b/index.html`-এ upload করলেই
-ওয়েবসাইটের নোটিফিকেশনও ঠিক হবে। বিস্তারিত ওই ফোল্ডারের `CHANGES.md`-তে।
+## Notifications — why they did not work on the website, and will in the app
+The website bug: if stored settings had no `notif*` keys, the defaults were
+never merged, so the scheduler did not run even though Settings showed ON.
+A fix is ready in `~/workspace/tutor-management/website-updates/index.html`
+(JS logic only, design unchanged) — uploading it to the hosting
+`/htdocs/b/index.html` fixes website notifications too. Details are in that
+folder's `CHANGES.md`.
 
-অ্যাপে নোটিফিকেশন native (AlarmManager), অ্যাপ বন্ধ থাকলেও আসে, এবং
-ওয়েবসাইটের Settings-এর toggle/time হুবহু মানে (missing key = ON,
-সকাল default 00:05, সন্ধ্যা default 22:00):
-- 📚 সকালের রুটিন (notifMorningTime), ✅ সন্ধ্যার হাজিরা (notifEveningTime;
-  আজকের হাজিরা দেওয়া থাকলে skip), ⏰ ক্লাসের ১০ মিনিট আগে (পরের ৭ দিন,
-  প্রতিদিন নিজে নিজে window এগিয়ে নেয়), 🔔 রিমাইন্ডার ঠিক সময়ে,
-  💰 সোমবার ১০টায় পেমেন্ট বকেয়া (বাকি থাকলে)।
-- Settings-এ permission + exact-alarm অবস্থা, ব্যাটারি guidance, সরাসরি
-  নোটিফিকেশন সেটিংস খোলার বাটন ও টেস্ট নোটিফিকেশন আছে। Permission না
-  থাকলে টেস্ট বাটন আগে অনুমতি চাইবে (আগে silent fail হতো — fixed)।
-- Scheduling logic JVM test-এ যাচাই: 21/21 pass (`tests/NotifLogicTest.java`)।
+App notifications are native (AlarmManager), arrive even when the app is
+closed, and follow the website Settings toggles/times exactly (missing key = ON,
+morning default 00:05, evening default 22:00):
+- Morning routine (notifMorningTime), evening attendance (notifEveningTime;
+  skipped if today's attendance is already marked), 10 minutes before class
+  (next 7 days, window advances daily by itself), reminders at the exact time,
+  Monday 10 AM payment dues (if any are outstanding).
+- Settings shows permission + exact-alarm status, battery guidance, a button
+  to open notification settings directly, and a test notification. Without
+  permission the test button asks for it first (it used to fail silently — fixed).
+- Scheduling logic verified by JVM tests: 21/21 pass (`tests/NotifLogicTest.java`).
 
-## v3.1-এ যা polish/fix হয়েছে
-- Hind Siliguri (Regular/Medium/SemiBold/Bold, OFL) bundled — ওয়েবসাইটের
-  হুবহু typography, PDF রিপোর্টেও একই ফন্ট।
-- সব বাটন/কার্ড/nav/FAB/sheet-এ ripple touch feedback, sheet-এ drag handle।
-- সিঙ্ক চললে উপরের dot pulse করে; সিঙ্ক অবস্থা বোঝা যায়।
-- PDF: লম্বা লাইন wrap, alternate row shading, Hind Siliguri।
-- Bug fix: সন্ধ্যার হাজিরা skip আসলে কাজ করত না (boolean/int mismatch) —
-  এখন আজকের হাজিরা থাকলে ঠিকই skip হয়; পুরনো তারিখের data দিয়ে ভুল
-  skip-ও হবে না। Master toggle বন্ধ থাকলে fire-time-এও নোটিফিকেশন যাবে না।
-- সব section/button আবার audit: 121টি click handler, dead button নেই।
+## Polished/fixed in v3.1
+- Hind Siliguri (Regular/Medium/SemiBold/Bold, OFL) bundled — the website's
+  exact typography, same font in PDF reports.
+- Ripple touch feedback on all buttons/cards/nav/FAB/sheets, drag handle on sheets.
+- The top dot pulses while syncing, so sync status is visible.
+- PDF: long lines wrap, alternate row shading, Hind Siliguri.
+- Bug fix: the evening attendance skip did not actually work (boolean/int
+  mismatch) — it now skips correctly when today's attendance is marked, and
+  stale-date data no longer causes a wrong skip. With the master toggle off,
+  no notification fires even at fire time.
+- All sections/buttons re-audited: 121 click handlers, no dead buttons.
 
-## ফিচার (v3.0 থেকে)
-ড্যাশবোর্ড, স্টুডেন্ট, হাজিরা, পেমেন্ট, পরীক্ষা, রুটিন, রিমাইন্ডার,
-আয়-ব্যয়, রিপোর্ট, আর্কাইভ, নোটস, নম্বর ডাইরেক্টরি, সেটিংস (থিম, অটো লক,
-নোটিফিকেশন, ইমেইল/SMTP+cron, পাসওয়ার্ড, ব্যাকআপ/রিস্টোর, reset)।
-দুই দিকের সিঙ্ক + অফলাইন ক্যাশ, back button ধাপে ধাপে + exit confirm।
+## Features (since v3.0)
+Dashboard, Students, Attendance, Payments, Exams, Routine, Reminders,
+Income-Expense, Reports, Archive, Notes, Number Directory, Settings (theme,
+auto lock, notifications, email/SMTP+cron, password, backup/restore, reset).
+Two-way sync + offline cache, step-by-step back button + exit confirm.
 
-## সোর্স কোড
-`tutor-management-source.zip` — সম্পূর্ণ native প্রজেক্ট + tests।
-Build: `./build.sh`। Signing key zip-এ নেই।
+## Source code
+`tutor-management-source.zip` — complete native project + tests.
+Build: `./build.sh`. The signing key is not in the zip.
 
-## জানা সীমাবদ্ধতা
-- PDF রিপোর্ট ওয়েবসাইটের print design-এর কাছাকাছি, হুবহু নয়।
-- Emulator-এ টেস্ট হয়নি; আসল ফোনে টেস্ট দরকার।
+## Known limitations
+- PDF reports are close to the website's print design, not identical.
+- Not tested on an emulator; needs testing on a real phone.
 
-## ফোনে টেস্ট checklist
-1. v3.0-এর উপর Update ইনস্টল + লগইন/ডেটা ঠিক আছে কিনা, ফন্ট বদলেছে কিনা
-2. Settings → নোটিফিকেশন: permission ✅, exact alarm ✅ দেখায় কিনা;
-   "পরীক্ষা করুন"-এ ২টি নোটিফিকেশন আসে কিনা
-3. সকাল/সন্ধ্যার সময় ২-৩ মিনিট পরে সেট করে অ্যাপ বন্ধ করে অপেক্ষা —
-   নোটিফিকেশন আসে কিনা; হাজিরা দিয়ে রাখলে সন্ধ্যারটা skip হয় কিনা
-4. অ্যাপে বদল → ওয়েবসাইটে, ওয়েবসাইটে বদল → অ্যাপে (সিঙ্ক)
-5. Back button ধাপে ধাপে, সব section/button, PDF রিপোর্ট খোলে কিনা
-6. Website fix upload-এর পর ওয়েবসাইটে নোটিফিকেশন টেস্ট
+## On-phone test checklist
+1. Update-install over v3.0 + login/data intact, font changed
+2. Settings, Notifications: permission and exact alarm show OK;
+   "Test" produces 2 notifications
+3. Set morning/evening times 2-3 minutes ahead, close the app and wait —
+   notifications arrive; with attendance marked, the evening one is skipped
+4. Change in app appears on website, change on website appears in app (sync)
+5. Back button step by step, all sections/buttons, PDF report opens
+6. After uploading the website fix, test website notifications

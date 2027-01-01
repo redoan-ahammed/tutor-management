@@ -1,4 +1,4 @@
-# Tutor Management — টিউটর ম্যানেজমেন্ট
+# Tutor Management
 
 **Tutor Management** is a complete tuition / private-tutor management system with a
 **native Android app** and a **PHP web app** that stay **synced with each other** in
@@ -6,20 +6,20 @@ real time. Manage students, attendance, payments, exams, routine, reminders,
 income–expense and reports from your phone or browser — change something in one
 place and it appears in the other.
 
-টিউটর ম্যানেজমেন্ট — ছাত্র, হাজিরা, পেমেন্ট, পরীক্ষা, রুটিন, রিমাইন্ডার আর
-আয়-ব্যয় হিসাব রাখার সম্পূর্ণ অ্যাপ ও ওয়েবসাইট, দুটোই একে অপরের সাথে sync থাকে।
+A complete app and website for keeping student, attendance, payment, exam,
+routine, reminder and income-expense records — both stay in sync with each other.
 
 ## Features
 
 - **Students** — add / edit / delete, archive & restore, search, class filter,
   full student profile with attendance calendar, payments and exam history
-- **Attendance (হাজিরা)** — daily quick attendance + monthly grid
-- **Payments (পেমেন্ট)** — monthly dues, paid/partial tracking, auto income entry
-- **Exams (পরীক্ষা)** — marks, grade percentage, filters, PDF report
-- **Routine (রুটিন)** — weekly class schedule with colors, PDF export
-- **Reminders (রিমাইন্ডার)** — pending / done tracking with exact-time notifications
-- **Income–Expense (আয়-ব্যয়)** — monthly ledger with automatic carry-over savings
-- **Reports (রিপোর্ট)** — monthly summary, attendance/payment/range reports as PDF
+- **Attendance** — daily quick attendance + monthly grid
+- **Payments** — monthly dues, paid/partial tracking, auto income entry
+- **Exams** — marks, grade percentage, filters, PDF report
+- **Routine** — weekly class schedule with colors, PDF export
+- **Reminders** — pending / done tracking with exact-time notifications
+- **Income-Expense** — monthly ledger with automatic carry-over savings
+- **Reports** — monthly summary, attendance/payment/range reports as PDF
 - **Notes & Number Directory** — notes, contacts with one-tap call
 - **Backup / Restore** — full JSON backup export and import
 - **Email reports** — optional SMTP daily routine & attendance report via cron
@@ -58,8 +58,8 @@ Deploy the `website/` folder on any PHP hosting and open `setup.php` once.
 ## Keywords
 
 tutor management app, tuition management, student management, attendance tracker,
-payment tracker, private tutor app, coaching management, টিউটর ম্যানেজমেন্ট,
-ছাত্র হাজিরা, টিউশন হিসাব, শিক্ষক অ্যাপ, হাজিরা খাতা
+payment tracker, private tutor app, coaching management, tuition management,
+student attendance, tuition accounts, teacher app, attendance register
 
 ## Developer
 
