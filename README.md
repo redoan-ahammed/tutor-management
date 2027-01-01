@@ -65,3 +65,6 @@ payment tracker, private tutor app, coaching management, টিউটর ম্�
 
 **Developer Redoan** (Redoan Ahammed) — Bangladeshi Web Developer, Blogger &
 Musical Artist · Founder, Siox Social · https://redoanahammedweb.blogspot.com/
+
+## License
+MIT - see LICENSE. Copyright (c) 2027 Redoan Ahammed.
